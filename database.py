@@ -49,7 +49,7 @@ def insert_products(values):
 new_product=('rice',350,400)
 insert_products(new_product)
 products=fetch_table('products')
-print(products)    
+#print(products)    
 
 def insert_sales(values):
     query = "insert into sales(pid,quantity,created_at)values(%s,%s,now());"
@@ -59,7 +59,7 @@ def insert_sales(values):
 new_sale=(6,10)
 insert_sales(new_sale)
 sales=fetch_table('sales')
-print(sales)    
+#print(sales)    
 
 def insert_stock(values):
     query = "insert into stock(pid,stock_quantity)values(%s,%s);"
@@ -68,7 +68,7 @@ def insert_stock(values):
 new_stock=(6,50)
 insert_stock(new_stock)
 stock=fetch_table('stock')
-print(stock)    
+#print(stock)    
 
 def profit_profit():
     query="select p.name,p.id,sum((p.selling_price-p.buying_price)*quantity) as profit from products as p join sales as s on p.id=s.pid group by p.id,p.name;"
